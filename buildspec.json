@@ -29,7 +29,7 @@
         }
     },
     "name": "obs-youtube-broadcast",
-    "displayName": "OBS YouTube Broadcast",
+    "displayName": "YouTube Broadcast via WebSocket",
     "version": "0.1.0",
     "author": "tada-tsu",
     "website": "https://github.com/tada-tsu/obs-youtube-broadcast",

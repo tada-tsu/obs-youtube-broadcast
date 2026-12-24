@@ -1,4 +1,4 @@
-# OBS YouTube Broadcast
+# YouTube Broadcast via WebSocket
 
 [English](README.md)
 

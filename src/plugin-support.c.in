@@ -1,5 +1,5 @@
 /*
-OBS YouTube Broadcast
+YouTube Broadcast via WebSocket
 Copyright (C) 2026 tada-tsu
 
 This program is free software; you can redistribute it and/or modify
