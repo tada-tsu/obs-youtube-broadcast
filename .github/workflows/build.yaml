@@ -1,0 +1,38 @@
+name: Build
+on:
+  push:
+    branches: [main]
+    tags: ['*']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake --preset windows-ci-x64
+      - run: cmake --build --preset windows-ci-x64 --parallel
+      - run: cmake --install build_x64 --prefix release --config RelWithDebInfo
+      - run: Copy-Item LICENSE release/obs-youtube-broadcast/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: obs-youtube-broadcast-windows-x64
+          path: release
+  release:
+    if: github.ref_type == 'tag'
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: obs-youtube-broadcast-windows-x64
+          path: release
+      - run: cd release && zip -r ../obs-youtube-broadcast-windows-x64.zip obs-youtube-broadcast
+      - run: gh release create "$TAG" obs-youtube-broadcast-windows-x64.zip --title "$TAG" --generate-notes
