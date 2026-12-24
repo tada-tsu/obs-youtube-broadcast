@@ -65,6 +65,20 @@ cmake --preset windows-x64
 cmake --build --preset windows-x64
 ```
 
+## Contributing
+
+Bug reports and pull requests are welcome, in English or Japanese. For questions, use [Discussions](https://github.com/tada-tsu/obs-youtube-broadcast/discussions).
+
+| Branch | Purpose | Starts from | Merges into |
+|---|---|---|---|
+| `develop` | Day-to-day work (default) | | `main`, at release |
+| `main` | Released versions only | | |
+| `feature/*` | New features | `develop` | `develop` |
+| `fix/*` | Bug fixes that can wait for the next release | `develop` | `develop` |
+| `hotfix/*` | Urgent fixes to a released version | `main` | `main` and `develop` |
+
+Pull requests are merged with a merge commit. Pushing a version tag such as `0.1.0` builds the zip and publishes a release.
+
 ## License
 
 GPL-2.0-or-later. Based on [obs-plugintemplate](https://github.com/obsproject/obs-plugintemplate). `vendor/obs-websocket-api.h` comes from [obs-websocket](https://github.com/obsproject/obs-websocket).

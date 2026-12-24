@@ -1,0 +1,48 @@
+name: Bug report / 不具合の報告
+description: Something does not work as expected. 思ったとおりに動かないとき
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English or Japanese is fine. Please remove stream keys and passwords before posting.
+        英語でも日本語でも大丈夫です。ストリームキーやパスワードは消してから送ってください。
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead. 何をして、どうなるはずが、どうなったか
+    validations:
+      required: true
+  - type: input
+    id: obs
+    attributes:
+      label: OBS version
+      description: Help > About. ヘルプの「OBSについて」に出ています
+      placeholder: 33.0.3
+    validations:
+      required: true
+  - type: input
+    id: plugin
+    attributes:
+      label: Plugin version
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: OBS language
+      description: The display language of OBS. OBSの表示言語
+  - type: textarea
+    id: request
+    attributes:
+      label: Request and result
+      description: The request you sent and the GoLiveFinished event you received. 送った内容と、返ってきたGoLiveFinishedの内容
+      render: json
+  - type: textarea
+    id: log
+    attributes:
+      label: OBS log
+      description: Help > Log Files > View Current Log. Lines containing "obs-youtube-broadcast" are enough. 「obs-youtube-broadcast」を含む行だけで十分です
+      render: text

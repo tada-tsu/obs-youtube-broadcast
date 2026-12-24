@@ -54,6 +54,20 @@ cmake --build --preset windows-x64
 - OBSの画面に触るため、始めるときに「配信の管理」画面が一瞬出ます。
 - obs-websocket につなげる人は誰でも配信を始められます。パスワードを設定してください。
 
+## 開発に参加するには
+
+不具合の報告もPull requestも、英語か日本語で歓迎します。質問は [Discussions](https://github.com/tada-tsu/obs-youtube-broadcast/discussions) へどうぞ。
+
+| ブランチ | 用途 | 分ける元 | 戻す先 |
+|---|---|---|---|
+| `develop` | 普段の作業（default） | | リリース時に `main` |
+| `main` | 公開した版だけ | | |
+| `feature/*` | 新しい機能 | `develop` | `develop` |
+| `fix/*` | 次のリリースまで待てる修正 | `develop` | `develop` |
+| `hotfix/*` | 公開した版を急いで直す | `main` | `main` と `develop` |
+
+Pull requestはマージコミットで取り込みます。`0.1.0` のようなバージョンのタグを送ると、zipが作られてReleasesに載ります。
+
 ## ライセンス
 
 GPL-2.0-or-later。[obs-plugintemplate](https://github.com/obsproject/obs-plugintemplate) を土台にしています。`vendor/obs-websocket-api.h` は obs-websocket のものです。
